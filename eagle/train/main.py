@@ -289,7 +289,7 @@ def getkacc(model, data, head, max_length=5):
                         total[kk] += 1
                     break
 
-    acc = [correct[i] / total[i] for i in range(len(correct))]
+    acc = [correct[i] / total[i] if total[i] else 0.0 for i in range(len(correct))]
     return acc
 
 
